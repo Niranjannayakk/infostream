@@ -1,0 +1,103 @@
+/* Global reset and shared shell styles (body/footer/utilities). */
+/* Keep component-specific rules in module files to avoid cascade conflicts. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-body);
+}
+
+:root {
+  --font-brand: "Inter", sans-serif;
+  --font-ui: "DM Sans", sans-serif;
+  --font-body: "Open Sans", sans-serif;
+  --font-heading: "Playfair Display", serif;
+  --font-alt: "Roboto", sans-serif;
+  --primary-color: #123d6a;
+  --secondary-color: #5f9a31;
+  --accent-color: #1f6fd6;
+  --text-color: #1e293b;
+  --muted-text-color: #5f6f85;
+  --text-on-dark-color: #f8fbff;
+  --background-color: #f3f6fa;
+  --surface-color: #fff;
+  --surface-alt-color: #f7f9fc;
+  --border-color: #d6dee8;
+  --border-strong-color: #c4d0df;
+  --danger-color: #b42318;
+  --shadow-color: rgba(15, 23, 42, 0.14);
+  --focus-ring-color: rgba(31, 111, 214, 0.2);
+  --overlay-color: rgba(7, 17, 31, 0.62);
+  --glass-bg-color: rgba(248, 251, 255, 0.16);
+  --glass-border-color: rgba(248, 251, 255, 0.4);
+  --transparent-color: transparent;
+  --border-radius: 10px;
+  --footer-link-color: #d5e0ee;
+  --page-gradient: linear-gradient(180deg, #f7f9fc 0%, #eef3f9 100%);
+  --header-gradient: linear-gradient(180deg, #f8fbff 0%, #eef4fb 100%);
+  --surface-gradient: linear-gradient(145deg, #ffffff 0%, #f7f9fc 100%);
+  --primary-gradient: linear-gradient(135deg, #123d6a 0%, #1f5f9f 100%);
+  --button-gradient: linear-gradient(135deg, #1f6fd6 0%, #3f8df2 100%);
+  --button-shadow-color: rgba(31, 111, 214, 0.35);
+  --overlay-gradient: linear-gradient(
+    180deg,
+    rgba(5, 10, 18, 0.28) 0%,
+    rgba(5, 10, 18, 0.62) 46%,
+    rgba(5, 10, 18, 0.95) 100%
+  );
+}
+
+body {
+  background: var(--page-gradient);
+  color: var(--text-color);
+  line-height: 1.5;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+.clickable {
+  user-select: none;
+  cursor: pointer;
+}
+
+.site-footer {
+  margin-top: 24px;
+  background: var(--primary-gradient);
+  color: var(--text-on-dark-color);
+  border-top: 1px solid var(--border-strong-color);
+}
+
+.footer-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.footer-links {
+  display: flex;
+  gap: 18px;
+}
+
+.footer-links a {
+  color: var(--footer-link-color);
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+.footer-links a:hover {
+  color: var(--text-on-dark-color);
+}

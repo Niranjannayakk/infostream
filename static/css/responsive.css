@@ -1,0 +1,378 @@
+/* Shared overflow guards for grid/flex children */
+/* These prevent long headlines/images from breaking card widths on small screens. */
+.main-content,
+.right-sidebar,
+.trending-grid,
+.latest-list,
+.latest-item,
+.latest-content,
+.dynamic-news-layout,
+.dynamic-lead-card,
+.dynamic-card-grid,
+.dynamic-list-item,
+.dynamic-list-copy {
+  min-width: 0;
+}
+
+/* Breakpoints are ordered from large screens down to small phones. */
+/* Large desktop down */
+@media (max-width: 1320px) {
+  .topbar {
+    padding: 8px 28px;
+  }
+
+  .search-box input {
+    width: min(44vw, 420px);
+  }
+
+  .category-nav {
+    padding: 12px 28px;
+    gap: 18px;
+  }
+
+  .container {
+    padding: 22px 28px;
+    gap: 20px;
+  }
+
+  .hero-slider {
+    height: 500px;
+  }
+
+  .trending-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Tablet landscape */
+@media (max-width: 1100px) {
+  .topbar {
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    min-height: auto;
+    padding: 10px 20px;
+  }
+
+  .search-box {
+    order: 3;
+    flex: 1 0 100%;
+  }
+
+  .search-box input {
+    width: 100%;
+  }
+
+  .category-nav {
+    position: static;
+    gap: 14px;
+    padding: 10px 20px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .hero-slider {
+    height: 460px;
+  }
+
+  .trending-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .latest-item {
+    gap: 12px;
+  }
+
+  .latest-item img {
+    width: 180px;
+    height: 122px;
+  }
+
+  .latest-content h4 {
+    font-size: 1.5rem;
+    line-height: 1.12;
+  }
+
+  .latest-content p {
+    font-size: 1rem;
+  }
+
+  .right-sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .dynamic-lead-card {
+    grid-template-columns: 1fr;
+  }
+
+  .dynamic-lead-card img {
+    min-height: 280px;
+  }
+
+  .dynamic-card-grid,
+  .dynamic-news-layout.layout-compact .dynamic-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablet portrait / large phones */
+@media (max-width: 860px) {
+  .topbar {
+    padding: 10px 14px;
+  }
+
+  .logo-image {
+    width: 58px;
+    height: 58px;
+    margin-right: -10px;
+  }
+
+  #info,
+  #stream {
+    font-size: 20px;
+  }
+
+  .btn-primary {
+    padding: 9px 14px;
+  }
+
+  .container {
+    padding: 16px 14px;
+    gap: 16px;
+  }
+
+  .hero-slider {
+    height: 410px;
+    border-radius: 14px;
+  }
+
+  .hero-overlay {
+    padding: 16px 16px 14px;
+    gap: 6px;
+  }
+
+  .hero-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .hero-footer p {
+    max-width: none;
+    font-size: 0.95rem;
+  }
+
+  .trending-section h2,
+  .latest-section h2 {
+    font-size: 1.75rem;
+  }
+
+  .trending-card h3 {
+    font-size: 1.22rem;
+  }
+
+  .latest-item {
+    flex-direction: column;
+    padding: 14px;
+  }
+
+  .latest-item img {
+    width: 100%;
+    height: 210px;
+    border-radius: var(--border-radius);
+  }
+
+  .latest-content h4 {
+    font-size: 1.34rem;
+    line-height: 1.16;
+  }
+
+  .latest-content p {
+    margin: 0;
+    font-size: 0.96rem;
+  }
+
+  .right-sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .social-links {
+    flex-wrap: wrap;
+  }
+
+  .source-link {
+    gap: 8px;
+  }
+
+  .exchange-row {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .exchange-updated {
+    margin-left: 0;
+  }
+
+  .dynamic-layout-header {
+    padding: 16px;
+  }
+
+  .dynamic-lead-copy {
+    padding: 14px;
+  }
+
+  .dynamic-list-item {
+    grid-template-columns: 1fr;
+  }
+
+  .dynamic-list-item img {
+    min-height: 210px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .topbar {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .header-actions {
+    width: 100%;
+  }
+
+  .header-actions .btn-primary {
+    width: 100%;
+  }
+
+  .category-nav {
+    padding: 10px 12px;
+    gap: 12px;
+  }
+
+  .container {
+    padding: 12px;
+    gap: 14px;
+  }
+
+  .hero-slider {
+    height: 350px;
+    margin-bottom: 16px;
+  }
+
+  .hero-overlay h1 {
+    font-size: clamp(1.35rem, 6vw, 1.9rem);
+    line-height: 1.15;
+  }
+
+  .hero-meta {
+    margin: 0;
+    font-size: 0.72rem;
+  }
+
+  .hero-read-more {
+    min-width: 104px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+
+  .hero-stats {
+    margin-top: 10px;
+    gap: 12px;
+    font-size: 0.82rem;
+  }
+
+  .trending-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .latest-item img {
+    height: 180px;
+  }
+
+  .latest-meta {
+    gap: 10px;
+    font-size: 0.9rem;
+    flex-wrap: wrap;
+  }
+
+  .source-link {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .social-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .subscribe-modal {
+    padding: 20px 16px 18px;
+    border-radius: 16px;
+  }
+
+  .dynamic-card-grid,
+  .dynamic-news-layout.layout-compact .dynamic-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dynamic-card-item img {
+    height: 190px;
+  }
+
+  .dynamic-list-copy h4 {
+    font-size: 1.02rem;
+  }
+
+  .dynamic-list-copy p {
+    font-size: 0.9rem;
+  }
+}
+
+/* Small phones */
+@media (max-width: 420px) {
+  .logo-image {
+    width: 52px;
+    height: 52px;
+    margin-right: -8px;
+  }
+
+  #info,
+  #stream {
+    font-size: 18px;
+  }
+
+  .hero-slider {
+    height: 320px;
+  }
+
+  .hero-footer p {
+    font-size: 0.9rem;
+  }
+
+  .hero-nav {
+    width: 32px;
+    height: 32px;
+    font-size: 22px;
+    top: 10px;
+    right: 10px;
+  }
+
+  .trending-card img {
+    height: 160px;
+  }
+
+  .trending-content {
+    padding: 10px;
+  }
+
+  .trending-card h3 {
+    font-size: 1.12rem;
+  }
+}

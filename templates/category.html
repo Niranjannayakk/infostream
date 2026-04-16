@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Category{% endblock %}
+
+{% block content %}
+<section class="latest-section" aria-label="Latest news stories">
+  <h2>{{ category }}</h2>
+
+  <div class="latest-list">
+    {% for na in news %}
+    <a class="latest-item" href="{{ na.url }}" target="_blank">
+
+      <img
+        src="{{ na.urlToImage if na.urlToImage else url_for('static', filename='assets/Info_Stream.png') }}"
+        alt="news image"
+      />
+
+      <div class="latest-content">
+        <span class="news-type-badge badge--business">
+          News
+        </span>
+
+        <h4>{{ na.title }}</h4>
+
+        <p>
+          {{ na.description if na.description else "No description available." }}
+        </p>
+
+        <div class="latest-meta">
+          <span class="meta-source">
+            {{ na.source.name if na.source else "Unknown" }}
+          </span>
+        </div>
+      </div>
+
+    </a>
+    {% else %}
+      <p>No news found for this category.</p>
+    {% endfor %}
+  </div>
+</section>
+
+
+
+{% endblock %}

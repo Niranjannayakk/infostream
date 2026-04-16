@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+    <!-- ===== MAIN CONTENT ===== -->
+      <!-- LEFT -->
+      <!-- This section is replaced by `news-layout.js` during category/search filtering. -->
+      <section class="main-content" data-layout="feature">
+        <!-- HERO NEWS -->
+        <section
+          class="hero-slider"
+          id="hero-slider"
+          aria-label="Top hero stories"
+        >
+          <!-- Add/remove slides by duplicating one `.hero-slide` block below. -->
+          <button
+            class="hero-nav hero-next"
+            type="button"
+            aria-label="Next story"
+          >
+            <img src="../static/assets/greater-than-solid-full.svg" alt="" aria-hidden="true" />
+          </button>
+          <!-- Sliding track container controlled by `hero-slider.js` -->
+          <div class="hero-track">
+          {% for a in articles %}
+          <article class="hero-slide {% if loop.first %}is-active{% endif %}">
+
+            <img
+              src="{{ a.image_url if a.image_url else url_for('static', filename='assets/Info_stream.png') }}"
+              alt="news image"
+            />
+
+            <div class="hero-overlay">
+                  <span class="news-type-badge badge--sports">
+                    {{ a.category[0] if a.category else "News" }}
+                  </span>
+
+                  <p class="hero-meta">
+                              {{ a.pubDate[:10] if a.pubDate else "No date" }}
+                                  </p>
+                  <h1>{{ a.title }}</h1>
+
+                  <div class="hero-footer">
+                    <p>{{ a.description if a.description else "No description available." }}...</p>
+
+                    <a class="hero-read-more" href="{{ a.link }}" target="_blank">
+                      Read more
+                    </a>
+                  </div>
+
+                  <div class="hero-stats">
+                    <span class="stat-source">
+                      {{ a.source_name if a.source_name else "Unknown" }}
+                    </span>
+                  </div>
+                </div>
+
+              </article>
+              {% endfor %}
+
+          </div>
+        </section>
+
+        <!-- TRENDING -->
+        <!-- Static homepage block; hidden only when dynamic category/search view is rendered. -->
+        <section class="trending-section" aria-label="Trending news stories">
+          <h2>Trending News</h2>
+          <div class="trending-grid">
+            {%for ta in trending_news %}
+            <a class="trending-card" href="{{ta.link}}">
+              <img
+                src="{{ ta.image_url if ta.image_url else url_for('static', filename='assets/Info_stream.png') }}"
+
+                alt="news image"
+              />
+              <div class="trending-content">
+                <span class="news-type-badge badge--world">{{ ta.category[0] if ta.category else "News" }}</span>
+                <h3>
+                {{ta.title}}
+                </h3>
+                <p class="trending-author"> {{ ta.source_name if ta.source_name else "Unknown" }}</p>
+                <div class="trending-meta">
+                  <span class="meta-date">{{ ta.pubDate[:10] if ta.pubDate else "" }}</span>
+                </div>
+              </div>
+            </a>
+            {% endfor%}
+          </div>
+        </section>
+
+        <!-- LATEST -->
+        <!-- Same note as Trending: this is part of the default homepage markup. -->
+        <section class="latest-section" aria-label="Latest news stories">
+          <h2>Latest News</h2>
+          <div class="latest-list">
+          {% for na in latest_news %}
+          <a class="latest-item" href="{{ na.url }}" target="_blank">
+
+            <img
+              src="{{ na.urlToImage if na.urlToImage else url_for('static', filename='assets/Info_stream.png') }}"
+              alt="news image"
+            />
+
+            <div class="latest-content">
+              <span class="news-type-badge badge--business">
+                News
+              </span>
+
+              <h4>{{ na.title }}</h4>
+
+              <p>
+                {{ na.description if na.description else "No description available." }}
+              </p>
+
+              <div class="latest-meta">
+                <span class="meta-source">
+                  {{ na.source.name if na.source else "Unknown" }}
+                </span>
+              </div>
+            </div>
+
+          </a>
+          {% endfor %}
+
+
+          </div>
+        </section>
+      </section>
+
+{% endblock %}

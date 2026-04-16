@@ -1,0 +1,23 @@
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-stack" aria-live="polite" aria-atomic="true">
+      {% for category, message in messages %}
+        <div class="flash-toast flash-{{ category }}">
+          <span class="flash-icon" aria-hidden="true">&#10003;</span>
+          <div class="flash-content">
+            <p class="flash-title">
+              {% if category == "success" %}
+                SUCCESS!
+              {% elif category == "error" %}
+                ERROR!
+              {% else %}
+                NOTICE
+              {% endif %}
+            </p>
+            <p class="flash-message">{{ message }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
